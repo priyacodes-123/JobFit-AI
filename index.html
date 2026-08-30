@@ -2,2764 +2,1425 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <title>JobFit AI</title>
-
+    <title>🧠 Smart Resume Analyzer</title>
 
     <style>
-
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
         }
-
 
         body {
-
+            font-family: Arial, Helvetica, sans-serif;
             min-height: 100vh;
-
-            background:
-                radial-gradient(
-                    circle at top left,
-                    #dbeafe,
-                    transparent 35%
-                ),
-                radial-gradient(
-                    circle at bottom right,
-                    #ede9fe,
-                    transparent 35%
-                ),
-                #f8fafc;
-
             color: #172033;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.25), transparent 30%),
+                radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.22), transparent 30%),
+                radial-gradient(circle at 80% 90%, rgba(168, 85, 247, 0.22), transparent 35%),
+                linear-gradient(135deg, #eef2ff, #f8fafc, #ecfeff);
+            background-attachment: fixed;
         }
 
-
-        /* ==================================================
-           HEADER
-        ================================================== */
-
-        header {
-
-            background: rgba(15, 23, 42, 0.96);
-
-            color: white;
-
-            padding: 18px 6%;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            border-bottom:
-                2px solid #334155;
-
-            position: sticky;
-
-            top: 0;
-
-            z-index: 100;
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.35;
         }
-
-
-        .logo {
-
-            font-size: 25px;
-
-            font-weight: 800;
-
-            letter-spacing: -0.5px;
-        }
-
-
-        .logo span {
-
-            color: #60a5fa;
-        }
-
-
-        .status {
-
-            color: #86efac;
-
-            font-size: 13px;
-
-            font-weight: bold;
-
-            padding: 8px 14px;
-
-            border:
-                1px solid #166534;
-
-            border-radius: 20px;
-
-            background: rgba(22, 101, 52, 0.15);
-        }
-
-
-        /* ==================================================
-           MAIN
-        ================================================== */
 
         .container {
-
-            width: 90%;
-
-            max-width: 1200px;
-
-            margin: 35px auto 60px;
-        }
-
-
-        .hero {
-
-            text-align: center;
-
-            margin-bottom: 35px;
-
-            padding: 20px;
-        }
-
-
-        .hero h1 {
-
-            font-size: 42px;
-
-            color: #0f172a;
-
-            margin-bottom: 12px;
-        }
-
-
-        .hero h1 span {
-
-            color: #2563eb;
-        }
-
-
-        .hero p {
-
-            max-width: 700px;
-
+            width: min(1200px, 94%);
             margin: auto;
+            padding: 25px 0 50px;
+        }
 
+        header {
+            text-align: center;
+            padding: 25px 10px 30px;
+        }
+
+        header h1 {
+            font-size: clamp(30px, 5vw, 55px);
+            font-weight: 900;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #0891b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        header p {
             color: #64748b;
-
-            line-height: 1.7;
-
-            font-size: 16px;
+            font-size: 17px;
         }
 
-
-        /* ==================================================
-           SECTION CARD
-        ================================================== */
-
-        .section {
-
-            background: rgba(255,255,255,0.96);
-
-            border:
-                1px solid #dbe3ef;
-
-            border-radius: 18px;
-
-            padding: 26px;
-
-            margin-bottom: 24px;
-
-            box-shadow:
-                0 10px 30px rgba(15,23,42,0.07);
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 22px;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
         }
-
 
         .section-title {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 10px;
-
-            margin-bottom: 20px;
-
-            padding-bottom: 14px;
-
-            border-bottom:
-                1px solid #e2e8f0;
+            font-size: 23px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #1e293b;
         }
 
-
-        .section-title h2 {
-
-            color: #0f172a;
-
-            font-size: 20px;
+        .upload-area {
+            border: 2px dashed #818cf8;
+            border-radius: 18px;
+            padding: 30px;
+            text-align: center;
+            background: rgba(238, 242, 255, 0.7);
         }
 
-
-        .section-title p {
-
-            color: #64748b;
-
-            font-size: 13px;
-
-            margin-top: 3px;
-        }
-
-
-        /* ==================================================
-           UPLOAD
-        ================================================== */
-
-        .upload-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                1fr 1.5fr;
-
-            gap: 22px;
-        }
-
-
-        .input-box {
-
-            background: #f8fafc;
-
-            border:
-                1px solid #dbe3ef;
-
-            border-radius: 14px;
-
-            padding: 18px;
-        }
-
-
-        label {
-
-            display: block;
-
-            font-weight: 700;
-
-            font-size: 14px;
-
-            margin-bottom: 9px;
-
-            color: #334155;
-        }
-
-
-        input[type="file"] {
-
+        .upload-area input {
             width: 100%;
-
-            background: white;
-
-            border:
-                1px solid #cbd5e1;
-
-            border-radius: 10px;
-
-            padding: 11px;
-
-            cursor: pointer;
+            margin: 15px 0;
         }
-
 
         textarea {
-
             width: 100%;
-
             min-height: 160px;
-
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 15px;
             resize: vertical;
-
-            padding: 13px;
-
-            border:
-                1px solid #cbd5e1;
-
-            border-radius: 10px;
-
+            font-size: 15px;
             outline: none;
-
-            background: white;
-
-            line-height: 1.5;
         }
 
-
-        textarea:focus,
-        input[type="file"]:focus {
-
-            border-color: #2563eb;
-
-            box-shadow:
-                0 0 0 3px rgba(37,99,235,0.12);
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
         }
 
-
-        .analyze-area {
-
-            margin-top: 20px;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 15px;
-
-            flex-wrap: wrap;
-        }
-
-
-        .primary-btn {
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #2563eb,
-                    #4f46e5
-                );
-
-            color: white;
-
+        button {
             border: none;
-
-            border-radius: 10px;
-
-            padding: 13px 23px;
-
+            border-radius: 12px;
+            padding: 13px 20px;
+            font-size: 15px;
             font-weight: 700;
-
             cursor: pointer;
-
-            transition: 0.2s;
+            transition: 0.25s;
         }
 
-
-        .primary-btn:hover {
-
+        button:hover {
             transform: translateY(-2px);
-
-            box-shadow:
-                0 8px 20px rgba(37,99,235,0.25);
         }
 
-
-        .loading {
-
-            display: none;
-
-            color: #2563eb;
-
-            font-size: 14px;
-
-            font-weight: bold;
+        .primary {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
         }
 
-
-        /* ==================================================
-           RESULTS
-        ================================================== */
-
-        #results {
-
-            display: none;
+        .download {
+            background: linear-gradient(135deg, #059669, #0d9488);
+            color: white;
         }
 
+        .hidden {
+            display: none !important;
+        }
 
-        /* ==================================================
-           SCORE + QUICK INFO
-        ================================================== */
+        .score-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 15px;
+        }
 
-        .score-layout {
-
+        .score-circle {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
             display: grid;
+            place-items: center;
+            position: relative;
+            background: conic-gradient(
+                #4f46e5 0deg,
+                #7c3aed 0deg,
+                #e2e8f0 0deg
+            );
+            transition: background 0.3s;
+            box-shadow: 0 15px 40px rgba(79, 70, 229, 0.20);
+        }
 
-            grid-template-columns:
-                300px 1fr;
+        .score-circle::before {
+            content: "";
+            width: 170px;
+            height: 170px;
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+        }
 
+        .score-number {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .score-number strong {
+            display: block;
+            font-size: 45px;
+            color: #4f46e5;
+        }
+
+        .score-number span {
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
 
-
-        .score-card {
-
-            background:
-                linear-gradient(
-                    145deg,
-                    #eff6ff,
-                    #eef2ff
-                );
-
-            border:
-                1px solid #bfdbfe;
-
-            border-radius: 16px;
-
-            padding: 22px;
-
-            text-align: center;
-
-            display: flex;
-
-            flex-direction: column;
-
-            justify-content: center;
-
-            min-height: 250px;
-        }
-
-
-        .score-card h3 {
-
-            color: #1e3a8a;
-
-            font-size: 17px;
-
-            margin-bottom: 15px;
-        }
-
-
-        .score-circle {
-
-            width: 145px;
-
-            height: 145px;
-
-            margin: 0 auto 15px;
-
-            border-radius: 50%;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            flex-direction: column;
-
-            background: white;
-
-            border:
-                9px solid #2563eb;
-
-            box-shadow:
-                0 8px 25px rgba(37,99,235,0.15);
-        }
-
-
-        .score-number {
-
-            font-size: 36px;
-
-            font-weight: 800;
-
-            color: #2563eb;
-        }
-
-
-        .score-small {
-
-            color: #64748b;
-
-            font-size: 11px;
-        }
-
-
-        #scoreMessage {
-
-            color: #475569;
-
-            font-size: 13px;
-
-            line-height: 1.5;
-        }
-
-
-        .score-info {
-
+        .info-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 14px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
         }
 
-
-        .info-mini {
-
+        .info-item {
             background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 13px;
-
-            padding: 17px;
+            border-radius: 12px;
+            padding: 13px;
         }
 
-
-        .info-mini strong {
-
+        .info-item small {
             display: block;
-
-            color: #0f172a;
-
-            font-size: 14px;
-
-            margin-bottom: 7px;
-        }
-
-
-        .info-mini span {
-
             color: #64748b;
-
-            font-size: 13px;
-
-            line-height: 1.5;
+            margin-bottom: 4px;
         }
 
-
-        /* ==================================================
-           SKILLS
-        ================================================== */
-
-        .skills-box {
-
-            margin-top: 20px;
+        .info-item strong {
+            word-break: break-word;
         }
 
-
-        .skills-grid {
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 12px 20px;
-        }
-
-
-        .skill {
-
-            background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 10px;
-
-            padding: 11px 13px;
-        }
-
-
-        .skill-header {
-
+        .skill-list {
             display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-
-            margin-bottom: 7px;
-
-            font-size: 12px;
-
-            font-weight: 700;
-
-            color: #334155;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-
-        .progress {
-
-            width: 100%;
-
-            height: 7px;
-
-            background: #e2e8f0;
-
+        .skill-tag {
+            padding: 7px 11px;
             border-radius: 20px;
+            background: #eef2ff;
+            color: #4338ca;
+            font-size: 13px;
+            font-weight: 700;
+        }
 
+        .matched {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .missing {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .skill-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            width: 100%;
+        }
+
+        .skill-row {
+            display: grid;
+            grid-template-columns: 115px 1fr 42px;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .skill-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .bar {
+            width: 100%;
+            height: 8px;
+            border-radius: 20px;
+            background: #e2e8f0;
             overflow: hidden;
         }
 
-
-        .progress-bar {
-
+        .bar-fill {
             height: 100%;
-
             width: 0%;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #2563eb,
-                    #6366f1
-                );
-
             border-radius: 20px;
-
-            transition:
-                width 1.2s ease;
+            background: linear-gradient(90deg, #4f46e5, #8b5cf6);
+            transition: width 1s ease;
         }
 
-
-        /* ==================================================
-           TWO COLUMNS
-        ================================================== */
-
-        .two-column {
-
-            display: grid;
-
-            grid-template-columns:
-                1fr 1fr;
-
-            gap: 22px;
+        .skill-percent {
+            font-size: 12px;
+            font-weight: 800;
+            text-align: right;
+            color: #475569;
         }
 
-
-        .list-card {
-
-            background: white;
-
-            border:
-                1px solid #dbe3ef;
-
-            border-radius: 15px;
-
-            padding: 22px;
-        }
-
-
-        .list-card h3 {
-
-            margin-bottom: 16px;
-
-            font-size: 18px;
-        }
-
-
-        ul {
-
+        .list {
             padding-left: 20px;
         }
 
-
-        li {
-
-            margin-bottom: 9px;
-
+        .list li {
+            margin: 9px 0;
             line-height: 1.5;
-
-            color: #475569;
-
-            font-size: 14px;
         }
 
-
-        /* ==================================================
-           AI SUMMARY
-        ================================================== */
-
-        .ai-card {
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #f8fafc,
-                    #eff6ff
-                );
-
-            border:
-                1px solid #cbd5e1;
-        }
-
-
-        #aiSummary ul {
-
-            margin: 0;
-        }
-
-
-        /* ==================================================
-           EXTRA INFORMATION
-        ================================================== */
-
-        .extra-grid {
-
+        .role-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 18px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
         }
 
+        .role {
+            padding: 14px;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+            border-radius: 12px;
+            font-weight: 700;
+            color: #4338ca;
+        }
 
-        .extra-card {
-
-            background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 14px;
-
+        .ai-box {
+            background: linear-gradient(
+                135deg,
+                rgba(79, 70, 229, 0.08),
+                rgba(124, 58, 237, 0.08)
+            );
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            border-radius: 15px;
             padding: 18px;
+            line-height: 1.6;
+            white-space: pre-wrap;
         }
 
-
-        .extra-card h3 {
-
-            margin-bottom: 13px;
-
-            color: #0f172a;
-
-            font-size: 16px;
-        }
-
-
-        /* ==================================================
-           REPORT
-        ================================================== */
-
-        .report-card {
-
-            text-align: center;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #f8fafc,
-                    #eef2ff
-                );
-
-            border:
-                1px solid #c7d2fe;
-        }
-
-
-        .report-card p {
-
-            color: #64748b;
-
-            margin-bottom: 17px;
-        }
-
-
-        .download-btn {
-
-            background: #0f172a;
-
-            color: white;
-
-            border: none;
-
-            border-radius: 10px;
-
-            padding: 12px 22px;
-
-            cursor: pointer;
-
-            font-weight: bold;
-        }
-
-
-        .download-btn:hover {
-
-            background: #1e293b;
-
-            transform: translateY(-1px);
-        }
-
-
-        /* ==================================================
-           CHATBOT
-        ================================================== */
-
-        .chatbot {
-
-            overflow: hidden;
-
-            padding: 0;
-        }
-
-
-        .chat-header {
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #0f172a,
-                    #1e3a8a
-                );
-
-            color: white;
-
-            padding: 22px;
-        }
-
-
-        .chat-header h2 {
-
-            margin-bottom: 6px;
-
-            font-size: 21px;
-        }
-
-
-        .chat-header p {
-
-            color: #cbd5e1;
-
-            font-size: 13px;
-        }
-
-
-        .suggestions {
-
-            padding: 16px;
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-
-            background: #f8fafc;
-
-            border-bottom:
-                1px solid #e2e8f0;
-        }
-
-
-        .suggestion {
-
-            border:
-                1px solid #bfdbfe;
-
-            background: #eff6ff;
-
-            color: #1d4ed8;
-
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
             border-radius: 20px;
-
-            padding: 8px 11px;
-
             font-size: 12px;
-
-            cursor: pointer;
+            font-weight: 800;
+            background: #dcfce7;
+            color: #166534;
+            margin-bottom: 12px;
         }
 
-
-        .suggestion:hover {
-
-            background: #dbeafe;
-        }
-
-
-        .chat-messages {
-
-            height: 330px;
-
+        .chat-box {
+            height: 430px;
             overflow-y: auto;
-
-            padding: 20px;
-
+            border-radius: 15px;
             background: #f8fafc;
+            padding: 15px;
+            margin-bottom: 15px;
         }
-
 
         .message {
-
-            display: flex;
-
-            margin-bottom: 14px;
-        }
-
-
-        .message.user {
-
-            justify-content: flex-end;
-        }
-
-
-        .bubble {
-
-            max-width: 75%;
-
+            max-width: 85%;
             padding: 12px 15px;
-
-            border-radius: 13px;
-
-            font-size: 13px;
-
-            line-height: 1.55;
+            margin: 9px 0;
+            border-radius: 15px;
+            line-height: 1.5;
+            white-space: pre-wrap;
         }
 
-
-        .bot .bubble {
-
-            background: white;
-
-            border:
-                1px solid #dbe3ef;
-
-            color: #334155;
-        }
-
-
-        .user .bubble {
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #2563eb,
-                    #4f46e5
-                );
-
+        .user-message {
+            margin-left: auto;
+            background: #4f46e5;
             color: white;
+            border-bottom-right-radius: 4px;
         }
 
+        .bot-message {
+            margin-right: auto;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
 
         .chat-input {
-
             display: flex;
-
             gap: 10px;
-
-            padding: 15px;
-
-            background: white;
-
-            border-top:
-                1px solid #e2e8f0;
         }
 
-
         .chat-input input {
-
             flex: 1;
-
-            padding: 12px;
-
-            border:
-                1px solid #cbd5e1;
-
-            border-radius: 9px;
-
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 15px;
             outline: none;
         }
 
-
-        .chat-input input:focus {
-
-            border-color: #2563eb;
-        }
-
-
-        .send-btn {
-
-            background: #2563eb;
-
-            color: white;
-
-            border: none;
-
-            border-radius: 9px;
-
-            padding: 0 20px;
-
-            cursor: pointer;
-
-            font-weight: bold;
-        }
-
-
-        /* ==================================================
-           FOOTER
-        ================================================== */
-
-        footer {
-
+        .loading {
             text-align: center;
-
-            color: #64748b;
-
-            font-size: 12px;
-
-            padding: 25px;
+            padding: 30px;
+            font-weight: 700;
+            color: #4f46e5;
         }
 
-
-        /* ==================================================
-           RESPONSIVE
-        ================================================== */
-
-        @media(max-width: 850px) {
-
-            .upload-grid,
-            .score-layout,
-            .two-column {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .extra-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .skills-grid {
-
-                grid-template-columns: 1fr;
-            }
-
-
-            .hero h1 {
-
-                font-size: 31px;
-            }
-
+        .top-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
         }
 
-
-        @media(max-width: 550px) {
-
-            header {
-
-                padding: 15px 4%;
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: 1fr;
             }
 
-
-            .status {
-
-                display: none;
+            .info-grid {
+                grid-template-columns: 1fr;
             }
 
+            .role-grid {
+                grid-template-columns: 1fr;
+            }
 
+            .skill-row {
+                grid-template-columns: 90px 1fr 38px;
+            }
+        }
+
+        @media (max-width: 500px) {
             .container {
-
                 width: 94%;
             }
 
-
-            .section {
-
-                padding: 18px;
+            .card {
+                padding: 17px;
             }
 
-
-            .score-info {
-
-                grid-template-columns: 1fr;
+            .score-circle {
+                width: 175px;
+                height: 175px;
             }
 
-
-            .bubble {
-
-                max-width: 90%;
+            .score-circle::before {
+                width: 140px;
+                height: 140px;
             }
 
+            .score-number strong {
+                font-size: 36px;
+            }
+
+            .skill-row {
+                grid-template-columns: 80px 1fr 35px;
+                gap: 5px;
+            }
+
+            .skill-name {
+                font-size: 11px;
+            }
+
+            .skill-percent {
+                font-size: 11px;
+            }
+
+            .chat-input {
+                flex-direction: column;
+            }
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
-<!-- ======================================================
-     HEADER
-====================================================== -->
-
-<header>
-
-    <div class="logo">
-        JobFit <span>AI</span>
-    </div>
-
-    <div class="status">
-        ● AI Career Assistant
-    </div>
-
-</header>
-
-
-<!-- ======================================================
-     MAIN
-====================================================== -->
-
 <div class="container">
 
+    <header>
+        <h1>🧠 Smart Resume Analyzer</h1>
+        <p>✨ AI-powered resume analysis, job matching & career chatbot</p>
+    </header>
 
-    <!-- HERO -->
+    <section class="card">
 
-    <section class="hero">
+        <div class="section-title">📄 Upload Your Resume</div>
 
-        <h1>
-            Smart Resume Analysis with
-            <span>JobFit AI</span>
-        </h1>
+        <div class="upload-area">
 
-        <p>
-            Upload your resume, compare it with a job description,
-            discover your strengths and gaps, and prepare smarter
-            for your next opportunity.
-        </p>
+            <div style="font-size:45px;">📑</div>
 
-    </section>
+            <p>
+                Upload your resume in PDF, DOCX or TXT format
+            </p>
 
+            <input
+                type="file"
+                id="resumeFile"
+                accept=".pdf,.docx,.txt"
+            >
 
-    <!-- ==================================================
-         UPLOAD SECTION
-    ================================================== -->
+        </div>
 
-    <section class="section">
+        <br>
 
         <div class="section-title">
-
-            <div>
-
-                <h2>📄 Resume & Job Details</h2>
-
-                <p>
-                    Upload your resume and provide the target job description.
-                </p>
-
-            </div>
-
+            💼 Paste Job Description
         </div>
 
+        <textarea
+            id="jobDescription"
+            placeholder="Paste the job description here..."
+        ></textarea>
 
-        <div class="upload-grid">
-
-
-            <div class="input-box">
-
-                <label>
-                    Select your resume
-                </label>
-
-                <input
-                    type="file"
-                    id="resumeFile"
-                    accept=".pdf,.docx,.txt"
-                >
-
-            </div>
-
-
-            <div class="input-box">
-
-                <label>
-                    💼 Target Job Description
-                </label>
-
-                <textarea
-                    id="jobDescription"
-                    placeholder="Paste the job description here..."
-                ></textarea>
-
-            </div>
-
-        </div>
-
-
-        <div class="analyze-area">
+        <div class="top-actions">
 
             <button
-                class="primary-btn"
+                class="primary"
                 onclick="analyzeResume()"
             >
-                🔍 Analyze My Resume
+                🔍 Analyze Resume
             </button>
-
-
-            <div
-                class="loading"
-                id="loading"
-            >
-                ⏳ Analyzing your resume...
-            </div>
 
         </div>
 
     </section>
 
 
-    <!-- ==================================================
-         RESULTS
-    ================================================== -->
-
-    <div id="results">
+    <div id="loading" class="card loading hidden">
+        ⏳ Analyzing your resume...
+    </div>
 
 
-        <!-- SCORE -->
+    <div id="results" class="hidden">
 
-        <section class="section">
+        <section class="card score-section">
 
             <div class="section-title">
+                🎯 Job Fit Score
+            </div>
 
-                <div>
+            <div
+                class="score-circle"
+                id="scoreCircle"
+            >
 
-                    <h2>📊 Job Fit Score</h2>
+                <div class="score-number">
 
-                    <p>
-                        Your resume match against the selected job.
-                    </p>
+                    <strong id="scoreNumber">
+                        0%
+                    </strong>
+
+                    <span>
+                        JOB MATCH
+                    </span>
 
                 </div>
 
             </div>
 
+            <p
+                id="scoreExplanation"
+                style="text-align:center;margin-top:15px;color:#64748b;"
+            ></p>
 
-            <div class="score-layout">
+            <div class="top-actions">
 
-
-                <div class="score-card">
-
-                    <h3>
-                        Overall Match
-                    </h3>
-
-
-                    <div class="score-circle">
-
-                        <div
-                            class="score-number"
-                            id="fitScore"
-                        >
-                            0%
-                        </div>
-
-                        <div class="score-small">
-                            Job Fit
-                        </div>
-
-                    </div>
-
-
-                    <p id="scoreMessage">
-                        Your score will appear here.
-                    </p>
-
-                </div>
-
-
-                <div class="score-info">
-
-
-                    <div class="info-mini">
-
-                        <strong>
-                            👤 Candidate
-                        </strong>
-
-                        <span id="candidateName">
-                            Not detected
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-mini">
-
-                        <strong>
-                            🎓 Education
-                        </strong>
-
-                        <span id="candidateDegree">
-                            Not detected
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-mini">
-
-                        <strong>
-                            🎯 Skills Matched
-                        </strong>
-
-                        <span id="matchedCount">
-                            0
-                        </span>
-
-                    </div>
-
-
-                    <div class="info-mini">
-
-                        <strong>
-                            ⚠️ Skills Missing
-                        </strong>
-
-                        <span id="missingCount">
-                            0
-                        </span>
-
-                    </div>
-
-
-                </div>
+                <button
+                    class="download"
+                    onclick="downloadReport()"
+                >
+                    📥 Download Report
+                </button>
 
             </div>
 
         </section>
 
 
-        <!-- ==================================================
-             SKILLS
-        ================================================== -->
+        <div class="grid">
 
-        <section class="section skills-box">
+            <section class="card">
 
-            <div class="section-title">
+                <div class="section-title">
+                    👤 Candidate Profile
+                </div>
 
-                <div>
+                <div class="info-grid">
 
-                    <h2>📈 Skill Match</h2>
+                    <div class="info-item">
+                        <small>Name</small>
+                        <strong id="profileName"></strong>
+                    </div>
 
-                    <p>
-                        A compact view of skills required by the job.
-                    </p>
+                    <div class="info-item">
+                        <small>Email</small>
+                        <strong id="profileEmail"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Phone</small>
+                        <strong id="profilePhone"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>Degree</small>
+                        <strong id="profileDegree"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>LinkedIn</small>
+                        <strong id="profileLinkedin"></strong>
+                    </div>
+
+                    <div class="info-item">
+                        <small>GitHub</small>
+                        <strong id="profileGithub"></strong>
+                    </div>
 
                 </div>
 
+            </section>
+
+
+            <section class="card">
+
+                <div class="section-title">
+                    💼 Recommended Roles
+                </div>
+
+                <div
+                    id="roles"
+                    class="role-grid"
+                ></div>
+
+            </section>
+
+        </div>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🛠️ Your Skills
             </div>
 
-
             <div
-                id="skillsContainer"
-                class="skills-grid"
+                id="skills"
+                class="skill-list"
             ></div>
 
         </section>
 
 
-        <!-- ==================================================
-             AI SUMMARY
-        ================================================== -->
-
-        <section class="section ai-card">
+        <section class="card">
 
             <div class="section-title">
-
-                <div>
-
-                    <h2>🤖 Gemini AI Summary</h2>
-
-                    <p>
-                        Short AI-generated analysis of your profile.
-                    </p>
-
-                </div>
-
+                📊 Skill Match Percentage
             </div>
-
-
-            <div id="aiSummary">
-
-                <ul>
-                    <li>
-                        AI analysis will appear here.
-                    </li>
-                </ul>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             MISSING + RECOMMENDATIONS
-        ================================================== -->
-
-        <section class="two-column">
-
-
-            <div class="list-card">
-
-                <h3>
-                    ⚠️ Missing Skills
-                </h3>
-
-                <ul id="missingSkills">
-
-                    <li>
-                        Information will appear after analysis.
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <div class="list-card">
-
-                <h3>
-                    💡 Recommendations
-                </h3>
-
-                <ul id="recommendations">
-
-                    <li>
-                        Information will appear after analysis.
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-        </section>
-
-
-        <!-- ==================================================
-             CAREER INFORMATION
-        ================================================== -->
-
-        <section class="section">
-
-            <div class="section-title">
-
-                <div>
-
-                    <h2>🚀 Career Development</h2>
-
-                    <p>
-                        Practical suggestions based on your analysis.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="extra-grid">
-
-
-                <div class="extra-card">
-
-                    <h3>
-                        🗺️ Roadmap
-                    </h3>
-
-                    <ul id="roadmap"></ul>
-
-                </div>
-
-
-                <div class="extra-card">
-
-                    <h3>
-                        💻 Projects
-                    </h3>
-
-                    <ul id="projects"></ul>
-
-                </div>
-
-
-                <div class="extra-card">
-
-                    <h3>
-                        🎓 Certifications
-                    </h3>
-
-                    <ul id="certifications"></ul>
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================================================
-             REPORT
-        ================================================== -->
-
-        <section class="section report-card">
-
-            <div class="section-title">
-
-                <div style="width:100%;">
-
-                    <h2>
-                        📄 JobFit AI Report
-                    </h2>
-
-                    <p>
-                        Generate your complete resume analysis report.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <button
-                class="download-btn"
-                onclick="downloadReport()"
-            >
-                ⬇️ Download PDF Report
-            </button>
-
-        </section>
-
-
-        <!-- ==================================================
-             CHATBOT
-        ================================================== -->
-
-        <section class="section chatbot">
-
-
-            <div class="chat-header">
-
-                <h2>
-                    🤖 Ask JobFit AI
-                </h2>
-
-                <p>
-                    Ask personalized questions about your resume,
-                    skills, learning and interview preparation.
-                </p>
-
-            </div>
-
-
-            <!-- QUESTIONS -->
-
-            <div class="suggestions">
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('How can I improve my resume?')"
-                >
-                    Improve my resume
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Am I ready for this job?')"
-                >
-                    Am I ready?
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What should I learn first?')"
-                >
-                    What should I learn?
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What projects should I build?')"
-                >
-                    Project ideas
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('How should I prepare for the interview?')"
-                >
-                    Interview preparation
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Explain my Job Fit Score.')"
-                >
-                    Explain my score
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What are the biggest weaknesses in my resume?')"
-                >
-                    Resume weaknesses
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('How can I make my resume more ATS-friendly?')"
-                >
-                    ATS improvement
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What should I highlight from my experience?')"
-                >
-                    What should I highlight?
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('How can I improve my professional summary?')"
-                >
-                    Improve summary
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Give me a 30-day learning plan.')"
-                >
-                    30-day plan
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What should I practice every day?')"
-                >
-                    Daily practice
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Give me technical interview questions.')"
-                >
-                    Technical questions
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Give me HR interview questions.')"
-                >
-                    HR questions
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('What questions might an interviewer ask about my projects?')"
-                >
-                    Project interview questions
-                </button>
-
-
-                <button
-                    class="suggestion"
-                    onclick="askQuestion('Give me a personalized action plan.')"
-                >
-                    ⭐ Action plan
-                </button>
-
-
-            </div>
-
-
-            <!-- CHAT MESSAGES -->
 
             <div
-                class="chat-messages"
-                id="chatMessages"
-            >
+                id="skillBars"
+                class="skill-bars"
+            ></div>
+
+        </section>
 
 
-                <div class="message bot">
+        <div class="grid">
 
-                    <div class="bubble">
+            <section class="card">
 
-                        👋 Hi! I'm <b>JobFit AI</b>.
-
-                        <br><br>
-
-                        Analyze your resume first, then ask me questions about:
-
-                        <ul>
-
-                            <li>
-                                Resume improvement
-                            </li>
-
-                            <li>
-                                Skill development
-                            </li>
-
-                            <li>
-                                Interview preparation
-                            </li>
-
-                            <li>
-                                Personalized action plans
-                            </li>
-
-                        </ul>
-
-                    </div>
-
+                <div class="section-title">
+                    ✅ Matched Skills
                 </div>
 
+                <div
+                    id="matchedSkills"
+                    class="skill-list"
+                ></div>
 
+            </section>
+
+            <section class="card">
+
+                <div class="section-title">
+                    ⚠️ Missing Skills
+                </div>
+
+                <div
+                    id="missingSkills"
+                    class="skill-list"
+                ></div>
+
+            </section>
+
+        </div>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🔑 ATS Keywords
             </div>
 
+            <div
+                id="atsKeywords"
+                class="skill-list"
+            ></div>
 
-            <!-- CHAT INPUT -->
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                💪 Strengths
+            </div>
+
+            <ul
+                id="strengths"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                ✨ Resume Improvement Suggestions
+            </div>
+
+            <ul
+                id="suggestions"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🤖 Gemini AI Analysis
+            </div>
+
+            <span
+                id="aiStatus"
+                class="status"
+            ></span>
+
+            <div
+                id="aiSummary"
+                class="ai-box"
+            ></div>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🚀 Project Suggestions
+            </div>
+
+            <ul
+                id="projects"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🎓 Internship Opportunities
+            </div>
+
+            <ul
+                id="internships"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                📜 Certification Suggestions
+            </div>
+
+            <ul
+                id="certifications"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                🗺️ Career Roadmap
+            </div>
+
+            <ul
+                id="roadmap"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                💡 Career Recommendations
+            </div>
+
+            <ul
+                id="recommendations"
+                class="list"
+            ></ul>
+
+        </section>
+
+
+        <section class="card">
+
+            <div class="section-title">
+                💬 AI Career Chatbot
+            </div>
+
+            <p style="color:#64748b;margin-bottom:15px;">
+                Ask anything about your resume, coding, interviews,
+                projects, jobs, internships, aptitude or career.
+            </p>
+
+            <div
+                id="chatBox"
+                class="chat-box"
+            >
+
+                <div class="message bot-message">
+                    🤖 Hello! I am your Smart Resume Analyzer AI assistant.
+                    Ask me anything about your resume, coding, interviews,
+                    projects, jobs, internships or career.
+                </div>
+
+            </div>
 
             <div class="chat-input">
 
                 <input
-                    type="text"
                     id="chatInput"
-                    placeholder="Ask JobFit AI..."
-                    onkeydown="handleEnter(event)"
+                    type="text"
+                    placeholder="Ask your question..."
+                    onkeydown="if(event.key==='Enter') sendMessage()"
                 >
-
 
                 <button
-                    class="send-btn"
+                    class="primary"
                     onclick="sendMessage()"
                 >
-                    Send
+                    🚀 Send
                 </button>
 
             </div>
 
-
         </section>
 
-
     </div>
-
 
 </div>
 
 
-<footer>
-
-    © 2026 JobFit AI · AI Resume & Career Assistant
-
-</footer>
-
-
 <script>
 
-    // ======================================================
-    // STORE CURRENT ANALYSIS
-    // ======================================================
-
-    let currentAnalysis = null;
+    let currentData = null;
 
 
-    // ======================================================
-    // ANALYZE RESUME
-    // ======================================================
+    function escapeHtml(text) {
+
+        if (text === null || text === undefined) {
+            return "";
+        }
+
+        return String(text)
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#039;");
+    }
+
 
     async function analyzeResume() {
 
         const file =
-            document.getElementById(
-                "resumeFile"
-            ).files[0];
+            document.getElementById("resumeFile").files[0];
 
-
-        const jobDescription =
-            document.getElementById(
-                "jobDescription"
-            ).value;
-
+        const job =
+            document.getElementById("jobDescription").value.trim();
 
         if (!file) {
-
-            alert(
-                "Please upload your resume."
-            );
-
+            alert("Please upload your resume.");
             return;
         }
 
-
-        if (!jobDescription.trim()) {
-
-            alert(
-                "Please enter a job description."
-            );
-
+        if (!job) {
+            alert("Please paste the job description.");
             return;
         }
 
+        const formData = new FormData();
 
-        const formData =
-            new FormData();
+        formData.append("file", file);
+        formData.append("job_description", job);
 
+        document
+            .getElementById("loading")
+            .classList.remove("hidden");
 
-        formData.append(
-            "file",
-            file
-        );
-
-
-        formData.append(
-            "job_description",
-            jobDescription
-        );
-
-
-        document.getElementById(
-            "loading"
-        ).style.display = "block";
-
+        document
+            .getElementById("results")
+            .classList.add("hidden");
 
         try {
 
             const response =
-                await fetch(
-                    "/upload-resume",
-                    {
-                        method: "POST",
-                        body: formData
-                    }
-                );
+                await fetch("/upload-resume", {
+                    method: "POST",
+                    body: formData
+                });
 
-
-            const data =
-                await response.json();
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    data.error ||
-                    "Analysis failed"
-                );
-
-            }
-
+            const data = await response.json();
 
             if (!data.success) {
-
-                throw new Error(
-                    data.error ||
-                    "Analysis failed"
-                );
-
+                alert(data.error || "Analysis failed.");
+                return;
             }
 
+            currentData = data;
 
-            currentAnalysis = data;
+            showResults(data);
 
-
-            displayResults(data);
-
-
-            document.getElementById(
-                "results"
-            ).scrollIntoView({
-                behavior: "smooth"
-            });
-
-
-        }
-
-        catch (error) {
-
-            console.error(
-                error
-            );
-
+        } catch (error) {
 
             alert(
-                error.message ||
-                "Something went wrong while analyzing your resume."
+                "Could not connect to the server. " +
+                "Please make sure Uvicorn is running."
             );
 
+            console.error(error);
+
+        } finally {
+
+            document
+                .getElementById("loading")
+                .classList.add("hidden");
         }
-
-        finally {
-
-            document.getElementById(
-                "loading"
-            ).style.display = "none";
-
-        }
-
     }
 
 
-    // ======================================================
-    // DISPLAY RESULTS
-    // ======================================================
+    function showResults(data) {
 
-    function displayResults(data) {
+        document
+            .getElementById("results")
+            .classList.remove("hidden");
 
-        document.getElementById(
-            "results"
-        ).style.display = "block";
+        document.getElementById("profileName").textContent =
+            data.profile.name;
 
+        document.getElementById("profileEmail").textContent =
+            data.profile.email;
 
-        // --------------------------------------------------
-        // PROFILE
-        // --------------------------------------------------
+        document.getElementById("profilePhone").textContent =
+            data.profile.phone;
 
-        if (data.profile) {
+        document.getElementById("profileDegree").textContent =
+            data.profile.degree;
 
-            document.getElementById(
-                "candidateName"
-            ).innerText =
-                data.profile.name ||
-                "Not detected";
+        document.getElementById("profileLinkedin").textContent =
+            data.profile.linkedin;
 
+        document.getElementById("profileGithub").textContent =
+            data.profile.github;
 
-            document.getElementById(
-                "candidateDegree"
-            ).innerText =
-                data.profile.degree ||
-                "Not detected";
+        document.getElementById("scoreExplanation").textContent =
+            data.score_explanation;
 
-        }
+        document.getElementById("aiStatus").textContent =
+            data.ai_status;
 
-
-        // --------------------------------------------------
-        // COUNTS
-        // --------------------------------------------------
-
-        document.getElementById(
-            "matchedCount"
-        ).innerText =
-            (data.matched_skills || []).length;
+        document.getElementById("aiSummary").textContent =
+            data.ai_summary;
 
 
-        document.getElementById(
-            "missingCount"
-        ).innerText =
-            (data.missing_skills || []).length;
+        renderTags(
+            "skills",
+            data.skills,
+            "skill-tag"
+        );
+
+        renderTags(
+            "matchedSkills",
+            data.matched_skills,
+            "skill-tag matched"
+        );
+
+        renderTags(
+            "missingSkills",
+            data.missing_skills,
+            "skill-tag missing"
+        );
+
+        renderTags(
+            "atsKeywords",
+            data.ats_keywords,
+            "skill-tag"
+        );
 
 
-        // --------------------------------------------------
-        // ANIMATE SCORE
-        // --------------------------------------------------
+        document.getElementById("roles").innerHTML =
+            data.recommended_roles.map(
+                role =>
+                    "<div class='role'>💼 "
+                    + escapeHtml(role)
+                    + "</div>"
+            ).join("");
 
-        const finalScore =
-            Number(
-                data.job_fit_score ||
-                0
-            );
+
+        renderList(
+            "strengths",
+            data.strengths
+        );
+
+        renderList(
+            "suggestions",
+            data.resume_suggestions
+        );
+
+        renderList(
+            "projects",
+            data.projects
+        );
+
+        renderList(
+            "internships",
+            data.internships
+        );
+
+        renderList(
+            "certifications",
+            data.certifications
+        );
+
+        renderList(
+            "roadmap",
+            data.roadmap
+        );
+
+        renderList(
+            "recommendations",
+            data.recommendations
+        );
+
+
+        renderSkillBars(
+            data.skill_percentages
+        );
 
 
         animateScore(
-            finalScore
+            data.job_fit_score
         );
 
 
-        // --------------------------------------------------
-        // SCORE MESSAGE
-        // --------------------------------------------------
-
-        const message =
-            document.getElementById(
-                "scoreMessage"
-            );
-
-
-        if (finalScore >= 80) {
-
-            message.innerText =
-                "Excellent match! Your profile strongly matches this role.";
-
-        }
-
-        else if (finalScore >= 60) {
-
-            message.innerText =
-                "Good match! A few improvements can make your profile stronger.";
-
-        }
-
-        else if (finalScore >= 40) {
-
-            message.innerText =
-                "Moderate match. Focus on important missing skills.";
-
-        }
-
-        else {
-
-            message.innerText =
-                "There is room for improvement. Focus on job-specific skills.";
-
-        }
-
-
-        // --------------------------------------------------
-        // SKILLS
-        // --------------------------------------------------
-
-        displaySkills(
-            data.job_skills || [],
-            data.matched_skills || []
-        );
-
-
-        // --------------------------------------------------
-        // AI SUMMARY
-        // --------------------------------------------------
-
-        document.getElementById(
-            "aiSummary"
-        ).innerHTML =
-            formatAIText(
-                data.ai_summary
-            );
-
-
-        // --------------------------------------------------
-        // LISTS
-        // --------------------------------------------------
-
-        updateList(
-            "missingSkills",
-            data.missing_skills || []
-        );
-
-
-        updateList(
-            "recommendations",
-            data.recommendations || []
-        );
-
-
-        updateList(
-            "roadmap",
-            data.roadmap || []
-        );
-
-
-        updateList(
-            "projects",
-            data.projects || []
-        );
-
-
-        updateList(
-            "certifications",
-            data.certifications || []
-        );
-
+        document
+            .getElementById("results")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
     }
 
 
-    // ======================================================
-    // ANIMATE SCORE
-    // ======================================================
-
-    function animateScore(
-        target
+    function renderTags(
+        elementId,
+        items,
+        className
     ) {
 
         const element =
-            document.getElementById(
-                "fitScore"
-            );
+            document.getElementById(elementId);
 
+        element.innerHTML = "";
 
-        let current = 0;
+        if (!items || items.length === 0) {
 
-
-        const duration = 1300;
-
-        const interval = 20;
-
-        const steps =
-            duration / interval;
-
-
-        const increment =
-            target / steps;
-
-
-        const timer =
-            setInterval(
-                () => {
-
-                    current += increment;
-
-
-                    if (current >= target) {
-
-                        current = target;
-
-                        clearInterval(
-                            timer
-                        );
-
-                    }
-
-
-                    element.innerText =
-                        Math.round(
-                            current
-                        ) + "%";
-
-                },
-                interval
-            );
-
-    }
-
-
-    // ======================================================
-    // DISPLAY SKILLS
-    // ======================================================
-
-    function displaySkills(
-        jobSkills,
-        matchedSkills
-    ) {
-
-        const container =
-            document.getElementById(
-                "skillsContainer"
-            );
-
-
-        container.innerHTML = "";
-
-
-        if (!jobSkills.length) {
-
-            container.innerHTML = `
-                <div class="skill">
-                    <div class="skill-header">
-                        <span>No job skills detected</span>
-                        <span>0%</span>
-                    </div>
-                    <div class="progress">
-                        <div class="progress-bar" style="width:0%"></div>
-                    </div>
-                </div>
-            `;
+            element.innerHTML =
+                "<span class='skill-tag'>None detected</span>";
 
             return;
         }
 
+        items.forEach(item => {
 
-        jobSkills.forEach(
-            skill => {
+            const span =
+                document.createElement("span");
 
-                const matched =
-                    matchedSkills.some(
-                        item =>
-                            item.toLowerCase() ===
-                            skill.toLowerCase()
-                    );
+            span.className = className;
 
+            span.textContent = item;
 
-                const percentage =
-                    matched
-                        ? 100
-                        : 0;
+            element.appendChild(span);
+
+        });
+    }
 
 
-                const div =
-                    document.createElement(
-                        "div"
-                    );
+    function renderList(
+        elementId,
+        items
+    ) {
+
+        const element =
+            document.getElementById(elementId);
+
+        element.innerHTML = "";
+
+        if (!items || items.length === 0) {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent = "No information available.";
+
+            element.appendChild(li);
+
+            return;
+        }
+
+        items.forEach(item => {
+
+            const li =
+                document.createElement("li");
+
+            li.textContent = item;
+
+            element.appendChild(li);
+
+        });
+    }
 
 
-                div.className =
-                    "skill";
+    function renderSkillBars(
+        percentages
+    ) {
 
+        const container =
+            document.getElementById("skillBars");
 
-                div.innerHTML = `
+        container.innerHTML = "";
 
-                    <div class="skill-header">
+        const entries =
+            Object.entries(percentages || {});
 
-                        <span>
-                            ${escapeHTML(skill)}
-                        </span>
+        if (entries.length === 0) {
 
-                        <span>
-                            ${percentage}%
-                        </span>
+            container.innerHTML =
+                "<p style='color:#64748b;'>No job skills detected.</p>";
 
-                    </div>
+            return;
+        }
 
-                    <div class="progress">
+        entries.forEach(
+            ([skill, percentage], index) => {
 
-                        <div
-                            class="progress-bar"
-                            data-width="${percentage}"
-                        ></div>
+                const row =
+                    document.createElement("div");
 
-                    </div>
+                row.className = "skill-row";
 
-                `;
+                row.innerHTML =
+                    "<div class='skill-name' title='"
+                    + escapeHtml(skill)
+                    + "'>"
+                    + escapeHtml(skill)
+                    + "</div>"
+                    + "<div class='bar'>"
+                    + "<div class='bar-fill' id='bar-"
+                    + index
+                    + "'></div>"
+                    + "</div>"
+                    + "<div class='skill-percent'>"
+                    + percentage
+                    + "%</div>";
 
-
-                container.appendChild(
-                    div
-                );
-
+                container.appendChild(row);
 
                 setTimeout(
                     () => {
 
                         const bar =
-                            div.querySelector(
-                                ".progress-bar"
+                            document.getElementById(
+                                "bar-" + index
                             );
 
-
-                        bar.style.width =
-                            percentage + "%";
+                        if (bar) {
+                            bar.style.width =
+                                percentage + "%";
+                        }
 
                     },
-                    100
+                    100 + index * 40
                 );
-
             }
         );
-
     }
 
 
-    // ======================================================
-    // UPDATE LIST
-    // ======================================================
+    function animateScore(score) {
 
-    function updateList(
-        id,
-        items
-    ) {
+        const number =
+            document.getElementById("scoreNumber");
 
-        const element =
-            document.getElementById(
-                id
-            );
+        const circle =
+            document.getElementById("scoreCircle");
 
+        let current = 0;
 
-        element.innerHTML = "";
+        number.textContent = "0%";
+
+        circle.style.background =
+            "conic-gradient(#4f46e5 0deg, #7c3aed 0deg, #e2e8f0 0deg)";
 
 
-        if (!items ||
-            items.length === 0) {
+        const timer =
+            setInterval(() => {
 
-            const li =
-                document.createElement(
-                    "li"
-                );
+                current++;
 
+                if (current >= score) {
+                    current = score;
+                    clearInterval(timer);
+                }
 
-            li.innerText =
-                "No information available.";
+                number.textContent =
+                    current + "%";
 
+                const degrees =
+                    current * 3.6;
 
-            element.appendChild(
-                li
-            );
+                circle.style.background =
+                    "conic-gradient(" +
+                    "#4f46e5 0deg, " +
+                    "#7c3aed " +
+                    degrees + "deg, " +
+                    "#e2e8f0 " +
+                    degrees + "deg, " +
+                    "#e2e8f0 360deg)";
 
-
-            return;
-        }
-
-
-        if (!Array.isArray(items)) {
-
-            items = [items];
-
-        }
-
-
-        items.forEach(
-            item => {
-
-                const li =
-                    document.createElement(
-                        "li"
-                    );
-
-
-                li.innerText =
-                    typeof item === "string"
-                        ? item
-                        : JSON.stringify(item);
-
-
-                element.appendChild(
-                    li
-                );
-
-            }
-        );
-
+            }, 18);
     }
 
-
-    // ======================================================
-    // FORMAT AI TEXT
-    // ======================================================
-
-    function formatAIText(
-        text
-    ) {
-
-        if (!text) {
-
-            return `
-                <ul>
-                    <li>
-                        No AI summary available.
-                    </li>
-                </ul>
-            `;
-
-        }
-
-
-        const lines =
-            String(text)
-                .split("\n")
-                .map(
-                    line =>
-                        line.trim()
-                )
-                .filter(
-                    line =>
-                        line.length > 0
-                );
-
-
-        let html =
-            "<ul>";
-
-
-        lines.forEach(
-            line => {
-
-                line =
-                    line.replace(
-                        /^[-•*]\s*/,
-                        ""
-                    );
-
-
-                html +=
-                    `<li>${escapeHTML(line)}</li>`;
-
-            }
-        );
-
-
-        html +=
-            "</ul>";
-
-
-        return html;
-
-    }
-
-
-    // ======================================================
-    // ASK QUESTION
-    // ======================================================
-
-    async function askQuestion(
-        question
-    ) {
-
-        const input =
-            document.getElementById(
-                "chatInput"
-            );
-
-
-        input.value =
-            question;
-
-
-        await sendMessage();
-
-    }
-
-
-    // ======================================================
-    // SEND CHAT MESSAGE
-    // ======================================================
 
     async function sendMessage() {
 
         const input =
-            document.getElementById(
-                "chatInput"
-            );
+            document.getElementById("chatInput");
 
-
-        const question =
+        const message =
             input.value.trim();
 
-
-        if (!question) {
-
+        if (!message) {
             return;
         }
-
-
-        if (!currentAnalysis) {
-
-            addChatMessage(
-                "Please analyze your resume first so I can give you personalized advice.",
-                "bot"
-            );
-
-            return;
-        }
-
 
         addChatMessage(
-            question,
-            "user"
+            message,
+            "user-message"
         );
-
 
         input.value = "";
 
-
-        const loadingId =
+        const loading =
             addChatMessage(
-                "⏳ Thinking...",
-                "bot"
+                "🤔 Thinking...",
+                "bot-message"
             );
 
-
         try {
+
+            const formData =
+                new FormData();
+
+            formData.append(
+                "message",
+                message
+            );
+
+            if (currentData) {
+
+                formData.append(
+                    "resume_context",
+                    currentData.resume_text || ""
+                );
+
+            } else {
+
+                formData.append(
+                    "resume_context",
+                    ""
+                );
+
+            }
 
             const response =
                 await fetch(
                     "/chat",
                     {
                         method: "POST",
-
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body:
-                            JSON.stringify({
-
-                                question:
-                                    question,
-
-                                resume_text:
-                                    currentAnalysis.resume_text || "",
-
-                                job_description:
-                                    document.getElementById(
-                                        "jobDescription"
-                                    ).value,
-
-                                job_fit_score:
-                                    currentAnalysis.job_fit_score || 0,
-
-                                matched_skills:
-                                    currentAnalysis.matched_skills || [],
-
-                                missing_skills:
-                                    currentAnalysis.missing_skills || [],
-
-                                resume_skills:
-                                    currentAnalysis.skills || []
-
-                            })
+                        body: formData
                     }
                 );
-
 
             const data =
                 await response.json();
 
+            loading.remove();
 
-            removeChatMessage(
-                loadingId
-            );
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    data.error ||
-                    "Chat request failed"
-                );
-
-            }
-
-
-            const answer =
+            addChatMessage(
                 data.answer ||
-                data.response ||
-                "I couldn't generate an answer.";
+                "Sorry, I could not generate an answer.",
+                "bot-message"
+            );
 
+        } catch (error) {
+
+            loading.remove();
 
             addChatMessage(
-                answer,
-                "bot"
+                "⚠️ Chatbot connection error. Please check that the server is running.",
+                "bot-message"
             );
 
+            console.error(error);
         }
-
-        catch(error) {
-
-            console.error(
-                error
-            );
-
-
-            removeChatMessage(
-                loadingId
-            );
-
-
-            addChatMessage(
-                "Sorry, I couldn't process your question. Please try again.",
-                "bot"
-            );
-
-        }
-
     }
 
-
-    // ======================================================
-    // ADD CHAT MESSAGE
-    // ======================================================
 
     function addChatMessage(
         text,
-        sender
+        className
     ) {
 
-        const container =
-            document.getElementById(
-                "chatMessages"
-            );
-
+        const box =
+            document.getElementById("chatBox");
 
         const message =
-            document.createElement(
-                "div"
-            );
-
+            document.createElement("div");
 
         message.className =
-            "message " +
-            sender;
+            "message " + className;
 
+        message.textContent =
+            text;
 
-        const bubble =
-            document.createElement(
-                "div"
-            );
+        box.appendChild(message);
 
+        box.scrollTop =
+            box.scrollHeight;
 
-        bubble.className =
-            "bubble";
-
-
-        if (sender === "bot") {
-
-            bubble.innerHTML =
-                formatAIText(
-                    text
-                );
-
-        }
-
-        else {
-
-            bubble.innerText =
-                text;
-
-        }
-
-
-        message.appendChild(
-            bubble
-        );
-
-
-        container.appendChild(
-            message
-        );
-
-
-        container.scrollTop =
-            container.scrollHeight;
-
-
-        const id =
-            "msg_" +
-            Date.now() +
-            "_" +
-            Math.random();
-
-
-        message.dataset.id =
-            id;
-
-
-        return id;
-
+        return message;
     }
 
 
-    // ======================================================
-    // REMOVE CHAT MESSAGE
-    // ======================================================
+    async function downloadReport() {
 
-    function removeChatMessage(
-        id
-    ) {
-
-        const messages =
-            document.querySelectorAll(
-                ".chat-messages .message"
-            );
-
-
-        messages.forEach(
-            message => {
-
-                if (
-                    message.dataset.id ===
-                    id
-                ) {
-
-                    message.remove();
-
-                }
-
-            }
-        );
-
-    }
-
-
-    // ======================================================
-    // ENTER KEY
-    // ======================================================
-
-    function handleEnter(
-        event
-    ) {
-
-        if (
-            event.key === "Enter"
-        ) {
-
-            event.preventDefault();
-
-            sendMessage();
-
-        }
-
-    }
-
-
-    // ======================================================
-    // DOWNLOAD REPORT
-    // ======================================================
-
-    function downloadReport() {
-
-        if (!currentAnalysis) {
-
-            alert(
-                "Please analyze your resume first."
-            );
-
+        if (!currentData) {
+            alert("Please analyze your resume first.");
             return;
         }
 
+        try {
 
-        window.location.href =
-            "/download-report";
+            const response =
+                await fetch(
+                    "/download-report",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(currentData)
+                    }
+                );
 
-    }
+            if (!response.ok) {
+                throw new Error("Report generation failed");
+            }
 
+            const blob =
+                await response.blob();
 
-    // ======================================================
-    // ESCAPE HTML
-    // ======================================================
+            const url =
+                window.URL.createObjectURL(blob);
 
-    function escapeHTML(
-        text
-    ) {
+            const a =
+                document.createElement("a");
 
-        return String(text)
+            a.href = url;
 
-            .replace(
-                /&/g,
-                "&amp;"
-            )
+            a.download =
+                "Smart_Resume_Analyzer_Report.html";
 
-            .replace(
-                /</g,
-                "&lt;"
-            )
+            document.body.appendChild(a);
 
-            .replace(
-                />/g,
-                "&gt;"
-            )
+            a.click();
 
-            .replace(
-                /"/g,
-                "&quot;"
-            )
+            a.remove();
 
-            .replace(
-                /'/g,
-                "&#039;"
+            window.URL.revokeObjectURL(url);
+
+        } catch (error) {
+
+            alert(
+                "Could not download the report."
             );
 
+            console.error(error);
+        }
     }
 
 </script>
 
-
 </body>
-
 </html>
