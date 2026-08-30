@@ -1,8 +1,10 @@
-# JobFit-AI
+# Smart Resume Analysis with JobFit AI
+Upload your resume, compare it with a job description, discover your strengths and gaps, and prepare smarter for your next opportunity.
 AI-powered resume analyzer that compares resumes with job descriptions, calculates Job Fit Score, identifies skill gaps, and provides career recommendations using FastAPI and Gemini AI.
 
 
-# 🤖 JobFit AI
+# 🤖 Smart Resume Analysis with JobFit AI
+Upload your resume, compare it with a job description, discover your strengths and gaps, and prepare smarter for your next opportunity.
 
 JobFit AI is an AI-powered Resume Analyzer that helps job seekers understand how well their resume matches a particular job description.
 
