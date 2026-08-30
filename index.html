@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JobFit AI | Smart Resume Analyzer</title>
+
+<style>
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+    background: linear-gradient(135deg, #4537d5, #7b2ff7);
+    color: white;
+    padding: 25px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    box-shadow: 0 8px 25px rgba(69,55,213,0.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    font-size: 40px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+.logo p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+}
+
+.gemini-badge {
+    background: rgba(255,255,255,0.15);
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.hero h2 {
+    color: #5537d7;
+    font-size: 44px;
+    margin-bottom: 12px;
+    animation: fadeDown 0.8s ease;
+}
+
+.hero p {
+    color: #5f6f89;
+    font-size: 18px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+
+    border: 1px solid #e2e5f0;
+
+    box-shadow: 0 8px 30px rgba(30,40,70,0.08);
+
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 12px 35px rgba(80,54,213,0.12);
+}
+
+.card h2,
+.card h3 {
+    margin-top: 0;
+}
+
+
+/* =========================================================
+   UPLOAD
+========================================================= */
+
+.upload-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.upload-box {
+    border: 2px dashed #7655ee;
+    border-radius: 15px;
+    padding: 25px;
+    min-height: 250px;
+    background: #fcfbff;
+    transition: 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: #5036d5;
+    background: #faf9ff;
+    transform: translateY(-2px);
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 14px;
+
+    border: 1px solid #d8dfeb;
+    border-radius: 10px;
+    background: #fafbfd;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    resize: vertical;
+
+    padding: 15px;
+
+    border: 1px solid #d8dfeb;
+    border-radius: 10px;
+
+    font-size: 15px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #6844e7;
+    box-shadow: 0 0 0 4px rgba(104,68,231,0.12);
+}
+
+.support {
+    margin-top: 12px;
+    color: #65738b;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button {
+    border: none;
+
+    background: linear-gradient(
+        135deg,
+        #4c3de0,
+        #8a32ef
+    );
+
+    color: white;
+
+    padding: 16px 30px;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(80,54,213,0.25);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.analyze-btn {
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+
+    display: none;
+    font-weight: bold;
+}
+
+.status.error {
+    display: block;
+    background: #ffe9e9;
+    color: #b42318;
+    border: 1px solid #f5bcbc;
+}
+
+.status.success {
+    display: block;
+    background: #e9f9ef;
+    color: #147a3e;
+    border: 1px solid #b9e7c9;
+}
+
+
+/* =========================================================
+   RESULTS
+========================================================= */
+
+.results {
+    display: none;
+    animation: fadeUp 0.6s ease;
+}
+
+
+/* =========================================================
+   ⭐ BETTER JOB FIT SCORE
+========================================================= */
+
+.score-card {
+    text-align: center;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.score-card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #eeeaff;
+    border-radius: 50%;
+    top: -120px;
+    right: -80px;
+    opacity: 0.5;
+}
+
+.score-title {
+    position: relative;
+    z-index: 2;
+}
+
+.score-title h2 {
+    color: #5036d5;
+    margin-bottom: 8px;
+}
+
+.score-title p {
+    color: #718096;
+}
+
+.score-circle-wrapper {
+    width: 210px;
+    height: 210px;
+    margin: 30px auto;
+
+    position: relative;
+}
+
+.score-circle {
+    width: 210px;
+    height: 210px;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            #6945e8 0deg,
+            #6945e8 0deg,
+            #eeeaff 0deg
+        );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: background 1.2s ease;
+
+    box-shadow:
+        0 15px 40px rgba(105,69,232,0.20);
+}
+
+.score-circle::before {
+    content: "";
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    background: white;
+
+    border-radius: 50%;
+}
+
+.score-number {
+    position: relative;
+    z-index: 2;
+
+    font-size: 48px;
+    font-weight: bold;
+
+    color: #5036d5;
+}
+
+.score-label {
+    font-size: 21px;
+    font-weight: bold;
+    color: #303a52;
+}
+
+.score-status {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    padding: 9px 18px;
+
+    border-radius: 30px;
+
+    background: #eeeaff;
+
+    color: #5036d5;
+
+    font-weight: bold;
+}
+
+#scoreExplanation {
+    color: #65738b;
+    line-height: 1.6;
+
+    max-width: 800px;
+
+    margin: 20px auto 0;
+}
+
+
+/* =========================================================
+   RESULT GRID
+========================================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.result-card {
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 25px;
+
+    border: 1px solid #e2e5f0;
+
+    box-shadow: 0 6px 25px rgba(30,40,70,0.07);
+
+    transition: 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    border-color: #7655ee;
+    box-shadow: 0 12px 30px rgba(80,54,213,0.13);
+}
+
+.result-card h3 {
+    color: #5036d5;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   LISTS
+========================================================= */
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tag {
+    background: #eeeaff;
+
+    color: #5036d5;
+
+    padding: 8px 12px;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.tag.matched {
+    background: #e5f8ec;
+    color: #147a3e;
+}
+
+.tag.missing {
+    background: #ffe9e9;
+    color: #b42318;
+}
+
+
+/* =========================================================
+   ⭐ SKILL MATCH PROGRESS BARS
+========================================================= */
+
+.skill-match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    padding: 15px;
+
+    background: #f7f5ff;
+
+    border-radius: 12px;
+}
+
+.skill-match-header strong {
+    color: #5036d5;
+}
+
+.skill-row {
+    margin: 18px 0;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 8px;
+}
+
+.skill-name {
+    font-weight: bold;
+    color: #303a52;
+}
+
+.skill-percent {
+    font-weight: bold;
+    color: #5036d5;
+}
+
+.progress {
+    width: 100%;
+    height: 12px;
+
+    background: #e9eaf0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progress-inner {
+    height: 100%;
+
+    width: 0%;
+
+    background: linear-gradient(
+        90deg,
+        #6844e7,
+        #9b52ef
+    );
+
+    border-radius: 20px;
+
+    transition: width 1.2s ease;
+}
+
+.progress-inner.missing {
+    background: #f2b8b5;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.profile-item {
+    background: #f7f8fb;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e9ecf3;
+}
+
+.profile-item strong {
+    display: block;
+    color: #68758a;
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   FLOW
+========================================================= */
+
+.flow-item {
+    padding: 13px;
+    margin-bottom: 8px;
+
+    background: #f5f2ff;
+
+    border-left: 5px solid #6743e5;
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   REPORT BUTTON
+========================================================= */
+
+.report-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.download-btn {
+    width: 100%;
+
+    padding: 18px;
+
+    font-size: 18px;
+}
+
+.report-note {
+    color: #718096;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    text-align: center;
+
+    padding: 30px;
+
+    color: #718096;
+
+    border-top: 1px solid #e2e5f0;
+
+    margin-top: 50px;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width: 800px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .upload-grid,
+    .grid,
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .card,
+    .result-card {
+        padding: 22px;
+    }
+
+    .score-circle,
+    .score-circle-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+
+    .score-circle::before {
+        width: 145px;
+        height: 145px;
+    }
+
+    .score-number {
+        font-size: 40px;
+    }
+}
+
+@media(max-width: 450px) {
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .logo-icon {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .skill-top {
+        gap: 10px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <h1>
+                JobFit AI
+            </h1>
+
+            <p>
+                Smart Resume & Career Assistant
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="gemini-badge">
+        ✨ Powered by Gemini AI
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h2>
+            Find Your Perfect Job Match
+        </h2>
+
+        <p>
+            Upload your resume and paste a job description.
+            JobFit AI analyzes your skills, calculates your
+            Job Fit Score, identifies skill gaps and gives
+            career recommendations.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         UPLOAD
+    ====================================================== -->
+
+    <div class="card">
+
+        <h2>
+            📄 Analyze Your Resume
+        </h2>
+
+        <div class="upload-grid">
+
+
+            <!-- RESUME -->
+
+            <div class="upload-box">
+
+                <h3>
+                    📎 Upload Resume
+                </h3>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,.docx,.txt"
+                >
+
+                <div class="support">
+
+                    <strong>
+                        Supported formats:
+                    </strong>
+
+                    PDF, DOCX, TXT
+
+                </div>
+
+            </div>
+
+
+            <!-- JOB -->
+
+            <div class="upload-box">
+
+                <h3>
+                    💼 Job Description
+                </h3>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Paste the job description here..."
+                ></textarea>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="analyze-btn"
+            id="analyzeButton"
+            onclick="analyzeResume()"
+        >
+            🔍 Analyze Resume
+        </button>
+
+
+        <div
+            id="status"
+            class="status"
+        ></div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULTS
+    ====================================================== -->
+
+    <div
+        id="results"
+        class="results"
+    >
+
+
+        <!-- =================================================
+             ⭐ JOB FIT SCORE
+        ================================================== -->
+
+        <div class="card score-card">
+
+            <div class="score-title">
+
+                <h2>
+                    📊 Your Job Fit Score
+                </h2>
+
+                <p>
+                    How well your resume matches the selected job
+                </p>
+
+            </div>
+
+
+            <div class="score-circle-wrapper">
+
+                <div
+                    class="score-circle"
+                    id="scoreCircle"
+                >
+
+                    <div
+                        id="score"
+                        class="score-number"
+                    >
+                        0%
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="scoreStatus"
+                class="score-status"
+            >
+                Waiting for analysis
+            </div>
+
+
+            <p id="scoreExplanation">
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             RESULT GRID
+        ================================================== -->
+
+        <div class="grid">
+
+
+            <!-- PROFILE -->
+
+            <div class="result-card">
+
+                <h3>
+                    👤 Profile
+                </h3>
+
+                <div
+                    id="profile"
+                    class="profile-grid"
+                ></div>
+
+            </div>
+
+
+            <!-- AI SUMMARY -->
+
+            <div class="result-card">
+
+                <h3>
+                    🤖 Gemini AI Summary
+                </h3>
+
+                <p id="aiSummary">
+                </p>
+
+                <p>
+
+                    <strong>
+                        Status:
+                    </strong>
+
+                    <span id="aiStatus">
+                    </span>
+
+                </p>
+
+            </div>
+
+
+            <!-- RESUME SKILLS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🛠 Resume Skills
+                </h3>
+
+                <div
+                    id="resumeSkills"
+                    class="tags"
+                ></div>
+
+            </div>
+
+
+            <!-- JOB SKILLS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🎯 Job Skills
+                </h3>
+
+                <div
+                    id="jobSkills"
+                    class="tags"
+                ></div>
+
+            </div>
+
+
+            <!-- MATCHED -->
+
+            <div class="result-card">
+
+                <h3>
+                    ✅ Matched Skills
+                </h3>
+
+                <div
+                    id="matchedSkills"
+                    class="tags"
+                ></div>
+
+            </div>
+
+
+            <!-- MISSING -->
+
+            <div class="result-card">
+
+                <h3>
+                    ⚠️ Missing Skills
+                </h3>
+
+                <div
+                    id="missingSkills"
+                    class="tags"
+                ></div>
+
+            </div>
+
+
+            <!-- =================================================
+                 ⭐ SKILL MATCH PROGRESS
+            ================================================== -->
+
+            <div class="result-card full">
+
+                <h3>
+                    📈 Skill Match Progress
+                </h3>
+
+                <div
+                    id="skillMatchHeader"
+                    class="skill-match-header"
+                >
+
+                    <span>
+                        Overall Skill Coverage
+                    </span>
+
+                    <strong id="skillCoverage">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div id="skillPercentages">
+                </div>
+
+            </div>
+
+
+            <!-- STRENGTHS -->
+
+            <div class="result-card">
+
+                <h3>
+                    💪 Strengths
+                </h3>
+
+                <ul id="strengths">
+                </ul>
+
+            </div>
+
+
+            <!-- SUGGESTIONS -->
+
+            <div class="result-card">
+
+                <h3>
+                    📝 Resume Suggestions
+                </h3>
+
+                <ul id="resumeSuggestions">
+                </ul>
+
+            </div>
+
+
+            <!-- RECOMMENDATIONS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🎯 Recommendations
+                </h3>
+
+                <ul id="recommendations">
+                </ul>
+
+            </div>
+
+
+            <!-- ROLES -->
+
+            <div class="result-card">
+
+                <h3>
+                    💼 Recommended Job Roles
+                </h3>
+
+                <ul id="roles">
+                </ul>
+
+            </div>
+
+
+            <!-- ATS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🔑 ATS Keywords
+                </h3>
+
+                <div
+                    id="atsKeywords"
+                    class="tags"
+                ></div>
+
+            </div>
+
+
+            <!-- ROADMAP -->
+
+            <div class="result-card full">
+
+                <h3>
+                    🚀 Career Roadmap
+                </h3>
+
+                <ul id="roadmap">
+                </ul>
+
+            </div>
+
+
+            <!-- PROJECTS -->
+
+            <div class="result-card">
+
+                <h3>
+                    📁 Projects
+                </h3>
+
+                <ul id="projects">
+                </ul>
+
+            </div>
+
+
+            <!-- INTERNSHIPS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🏢 Internships
+                </h3>
+
+                <ul id="internships">
+                </ul>
+
+            </div>
+
+
+            <!-- CERTIFICATIONS -->
+
+            <div class="result-card">
+
+                <h3>
+                    🏆 Certifications
+                </h3>
+
+                <ul id="certifications">
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT -->
+
+            <div class="result-card">
+
+                <h3>
+                    📞 Contact Information
+                </h3>
+
+                <div id="contact">
+                </div>
+
+            </div>
+
+
+            <!-- FLOW -->
+
+            <div class="result-card">
+
+                <h3>
+                    🔄 Analysis Flow
+                </h3>
+
+                <div id="analysisFlow">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ⭐ PROFESSIONAL REPORT
+        ================================================== -->
+
+        <div class="card report-section">
+
+            <h2>
+                📄 Professional JobFit AI Report
+            </h2>
+
+            <p>
+                Download your complete resume analysis report
+                including score, skills, recommendations,
+                ATS keywords and career roadmap.
+            </p>
+
+            <button
+                class="download-btn"
+                onclick="downloadReport()"
+            >
+                📥 Download Professional Report
+            </button>
+
+            <p class="report-note">
+                Your report will be downloaded as a text file.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    JobFit AI • Smart Resume & Career Assistant
+
+</footer>
+
+
+<script>
+
+
+// =========================================================
+// GLOBAL DATA
+// =========================================================
+
+window.lastJobFitData = null;
+
+
+// =========================================================
+// SAFE ARRAY
+// =========================================================
+
+function makeArray(value) {
+
+    if (Array.isArray(value)) {
+        return value;
+    }
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+        return [];
+    }
+
+    return [String(value)];
+}
+
+
+// =========================================================
+// DISPLAY LIST
+// =========================================================
+
+function displayList(elementId, data) {
+
+    const element =
+        document.getElementById(elementId);
+
+    if (!element) {
+        return;
+    }
+
+    element.innerHTML = "";
+
+    const items = makeArray(data);
+
+    if (!items.length) {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent =
+            "No information available.";
+
+        element.appendChild(li);
+
+        return;
+    }
+
+    items.forEach(function(item) {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent =
+            item;
+
+        element.appendChild(li);
+
+    });
+
+}
+
+
+// =========================================================
+// DISPLAY TAGS
+// =========================================================
+
+function displayTags(
+    elementId,
+    data,
+    className = "tag"
+) {
+
+    const element =
+        document.getElementById(elementId);
+
+    if (!element) {
+        return;
+    }
+
+    element.innerHTML = "";
+
+    const items = makeArray(data);
+
+    if (!items.length) {
+
+        const span =
+            document.createElement("span");
+
+        span.className = "tag";
+
+        span.textContent =
+            "None detected";
+
+        element.appendChild(span);
+
+        return;
+    }
+
+    items.forEach(function(item) {
+
+        const span =
+            document.createElement("span");
+
+        span.className =
+            className;
+
+        span.textContent =
+            item;
+
+        element.appendChild(span);
+
+    });
+
+}
+
+
+// =========================================================
+// ⭐ ANALYZE RESUME
+// =========================================================
+
+async function analyzeResume() {
+
+    const fileInput =
+        document.getElementById("resumeFile");
+
+    const jobDescription =
+        document.getElementById("jobDescription")
+        .value
+        .trim();
+
+    const status =
+        document.getElementById("status");
+
+    const results =
+        document.getElementById("results");
+
+    const button =
+        document.getElementById("analyzeButton");
+
+
+    // FILE CHECK
+
+    if (!fileInput.files.length) {
+
+        status.className =
+            "status error";
+
+        status.textContent =
+            "❌ Please select a resume first.";
+
+        return;
+    }
+
+
+    // JOB CHECK
+
+    if (!jobDescription) {
+
+        status.className =
+            "status error";
+
+        status.textContent =
+            "❌ Please paste a job description.";
+
+        return;
+    }
+
+
+    const file =
+        fileInput.files[0];
+
+
+    const allowed = [
+        ".pdf",
+        ".docx",
+        ".txt"
+    ];
+
+
+    const fileName =
+        file.name.toLowerCase();
+
+
+    const valid =
+        allowed.some(
+            extension =>
+                fileName.endsWith(extension)
+        );
+
+
+    if (!valid) {
+
+        status.className =
+            "status error";
+
+        status.textContent =
+            "❌ Please upload PDF, DOCX, or TXT.";
+
+        return;
+    }
+
+
+    // LOADING
+
+    button.disabled = true;
+
+    button.textContent =
+        "⏳ Analyzing...";
+
+
+    status.className =
+        "status success";
+
+    status.textContent =
+        "⏳ JobFit AI is analyzing your resume...";
+
+    results.style.display = "none";
+
+
+    const formData =
+        new FormData();
+
+
+    formData.append(
+        "file",
+        file
+    );
+
+
+    formData.append(
+        "job_description",
+        jobDescription
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/upload-resume",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+
+            throw new Error(
+                data.error ||
+                "Resume analysis failed."
+            );
+
+        }
+
+
+        showResults(data);
+
+
+        status.className =
+            "status success";
+
+        status.textContent =
+            "✅ Resume analyzed successfully!";
+
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        status.className =
+            "status error";
+
+        status.textContent =
+            "❌ " +
+            error.message;
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.textContent =
+            "🔍 Analyze Resume";
+
+    }
+
+}
+
+
+// =========================================================
+// ⭐ SHOW RESULTS
+// =========================================================
+
+function showResults(data) {
+
+    const results =
+        document.getElementById("results");
+
+    results.style.display =
+        "block";
+
+
+    // SAVE DATA
+
+    window.lastJobFitData =
+        data;
+
+
+    // SCORE
+
+    const score =
+        Number(
+            data.job_fit_score ?? 0
+        );
+
+
+    animateScore(score);
+
+
+    document.getElementById(
+        "scoreExplanation"
+    ).textContent =
+        data.score_explanation ||
+        "Score calculated from resume and job skills.";
+
+
+    // PROFILE
+
+    const profile =
+        document.getElementById("profile");
+
+    profile.innerHTML = "";
+
+
+    addProfileItem(
+        profile,
+        "Name",
+        data.profile?.name
+    );
+
+    addProfileItem(
+        profile,
+        "Degree",
+        data.profile?.degree
+    );
+
+    addProfileItem(
+        profile,
+        "Email",
+        data.profile?.email
+    );
+
+    addProfileItem(
+        profile,
+        "File Type",
+        data.file_type
+    );
+
+
+    // AI
+
+    document.getElementById(
+        "aiSummary"
+    ).textContent =
+        data.ai_summary ||
+        "No AI summary available.";
+
+
+    document.getElementById(
+        "aiStatus"
+    ).textContent =
+        data.ai_status ||
+        "Unknown";
+
+
+    // SKILLS
+
+    displayTags(
+        "resumeSkills",
+        data.skills
+    );
+
+    displayTags(
+        "jobSkills",
+        data.job_skills
+    );
+
+    displayTags(
+        "matchedSkills",
+        data.matched_skills,
+        "tag matched"
+    );
+
+    displayTags(
+        "missingSkills",
+        data.missing_skills,
+        "tag missing"
+    );
+
+
+    // SKILL BARS
+
+    displaySkillPercentages(
+        data.job_skills || [],
+        data.matched_skills || []
+    );
+
+
+    // LISTS
+
+    displayList(
+        "strengths",
+        data.strengths
+    );
+
+    displayList(
+        "resumeSuggestions",
+        data.resume_suggestions
+    );
+
+    displayList(
+        "recommendations",
+        data.recommendations
+    );
+
+    displayList(
+        "roles",
+        data.recommended_roles
+    );
+
+    displayList(
+        "roadmap",
+        data.roadmap
+    );
+
+    displayList(
+        "projects",
+        data.projects
+    );
+
+    displayList(
+        "internships",
+        data.internships
+    );
+
+    displayList(
+        "certifications",
+        data.certifications
+    );
+
+
+    // ATS
+
+    displayTags(
+        "atsKeywords",
+        data.ats_keywords
+    );
+
+
+    // CONTACT
+
+    const contact =
+        document.getElementById("contact");
+
+    contact.innerHTML = "";
+
+
+    addContact(
+        contact,
+        "Email",
+        data.contact?.email
+    );
+
+    addContact(
+        contact,
+        "Phone",
+        data.contact?.phone
+    );
+
+    addContact(
+        contact,
+        "LinkedIn",
+        data.contact?.linkedin
+    );
+
+    addContact(
+        contact,
+        "GitHub",
+        data.contact?.github
+    );
+
+
+    // FLOW
+
+    const flow =
+        document.getElementById("analysisFlow");
+
+    flow.innerHTML = "";
+
+
+    makeArray(
+        data.analysis_flow
+    ).forEach(function(step) {
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "flow-item";
+
+        div.textContent =
+            "✓ " + step;
+
+        flow.appendChild(div);
+
+    });
+
+
+    // SCROLL
+
+    setTimeout(function() {
+
+        results.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 200);
+
+}
+
+
+// =========================================================
+// ⭐ ANIMATED SCORE
+// =========================================================
+
+function animateScore(targetScore) {
+
+    const scoreElement =
+        document.getElementById("score");
+
+    const circle =
+        document.getElementById("scoreCircle");
+
+    const status =
+        document.getElementById("scoreStatus");
+
+
+    let current = 0;
+
+
+    const interval =
+        setInterval(function() {
+
+            current += 1;
+
+            scoreElement.textContent =
+                current + "%";
+
+
+            const degrees =
+                current * 3.6;
+
+
+            circle.style.background =
+                `conic-gradient(
+                    #6945e8 ${degrees}deg,
+                    #eeeaff ${degrees}deg
+                )`;
+
+
+            if (current >= targetScore) {
+
+                clearInterval(interval);
+
+            }
+
+        }, 15);
+
+
+    // SCORE MESSAGE
+
+    if (targetScore >= 80) {
+
+        status.textContent =
+            "🌟 Excellent Match";
+
+    }
+
+    else if (targetScore >= 60) {
+
+        status.textContent =
+            "👍 Good Match";
+
+    }
+
+    else if (targetScore >= 40) {
+
+        status.textContent =
+            "⚡ Moderate Match";
+
+    }
+
+    else {
+
+        status.textContent =
+            "📈 Needs Improvement";
+
+    }
+
+}
+
+
+// =========================================================
+// PROFILE ITEM
+// =========================================================
+
+function addProfileItem(
+    container,
+    label,
+    value
+) {
+
+    const div =
+        document.createElement("div");
+
+    div.className =
+        "profile-item";
+
+
+    const strong =
+        document.createElement("strong");
+
+    strong.textContent =
+        label;
+
+
+    const span =
+        document.createElement("span");
+
+    span.textContent =
+        value ||
+        "Not detected";
+
+
+    div.appendChild(strong);
+
+    div.appendChild(span);
+
+    container.appendChild(div);
+
+}
+
+
+// =========================================================
+// CONTACT
+// =========================================================
+
+function addContact(
+    container,
+    label,
+    value
+) {
+
+    const p =
+        document.createElement("p");
+
+
+    const strong =
+        document.createElement("strong");
+
+    strong.textContent =
+        label + ": ";
+
+
+    p.appendChild(strong);
+
+
+    p.appendChild(
+        document.createTextNode(
+            value ||
+            "Not detected"
+        )
+    );
+
+
+    container.appendChild(p);
+
+}
+
+
+// =========================================================
+// ⭐ SKILL PROGRESS BARS
+// =========================================================
+
+function displaySkillPercentages(
+    jobSkills,
+    matchedSkills
+) {
+
+    const container =
+        document.getElementById(
+            "skillPercentages"
+        );
+
+
+    container.innerHTML = "";
+
+
+    jobSkills =
+        makeArray(jobSkills);
+
+    matchedSkills =
+        makeArray(matchedSkills);
+
+
+    const coverage =
+        jobSkills.length
+        ? Math.round(
+            matchedSkills.length /
+            jobSkills.length *
+            100
+        )
+        : 0;
+
+
+    document.getElementById(
+        "skillCoverage"
+    ).textContent =
+        coverage + "%";
+
+
+    if (!jobSkills.length) {
+
+        container.innerHTML =
+            "<p>No job skills detected.</p>";
+
+        return;
+    }
+
+
+    const matchedSet =
+        new Set(
+            matchedSkills.map(
+                skill =>
+                    String(skill)
+                    .toLowerCase()
+                    .trim()
+            )
+        );
+
+
+    jobSkills.forEach(
+        function(skill) {
+
+            const matched =
+                matchedSet.has(
+                    String(skill)
+                    .toLowerCase()
+                    .trim()
+                );
+
+
+            const percentage =
+                matched ? 100 : 0;
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+            row.className =
+                "skill-row";
+
+
+            const top =
+                document.createElement(
+                    "div"
+                );
+
+            top.className =
+                "skill-top";
+
+
+            const name =
+                document.createElement(
+                    "span"
+                );
+
+            name.className =
+                "skill-name";
+
+            name.textContent =
+                skill;
+
+
+            const percent =
+                document.createElement(
+                    "span"
+                );
+
+            percent.className =
+                "skill-percent";
+
+            percent.textContent =
+                percentage + "%";
+
+
+            top.appendChild(name);
+
+            top.appendChild(percent);
+
+
+            const progress =
+                document.createElement(
+                    "div"
+                );
+
+            progress.className =
+                "progress";
+
+
+            const inner =
+                document.createElement(
+                    "div"
+                );
+
+            inner.className =
+                "progress-inner";
+
+
+            if (!matched) {
+
+                inner.classList.add(
+                    "missing"
+                );
+
+            }
+
+
+            inner.style.width =
+                "0%";
+
+
+            progress.appendChild(
+                inner
+            );
+
+
+            row.appendChild(top);
+
+            row.appendChild(progress);
+
+            container.appendChild(row);
+
+
+            setTimeout(function() {
+
+                inner.style.width =
+                    percentage + "%";
+
+            }, 100);
+
+        }
+    );
+
+}
+
+
+// =========================================================
+// ⭐ PROFESSIONAL DOWNLOAD REPORT
+// =========================================================
+
+function downloadReport() {
+
+    const data =
+        window.lastJobFitData;
+
+
+    if (!data) {
+
+        alert(
+            "Please analyze a resume first."
+        );
+
+        return;
+    }
+
+
+    const score =
+        data.job_fit_score ?? 0;
+
+
+    const reportDate =
+        new Date().toLocaleString();
+
+
+    let report = "";
+
+
+    report +=
+`============================================================
+                    JOBFIT AI
+             RESUME ANALYSIS REPORT
+============================================================
+
+Generated: ${reportDate}
+
+------------------------------------------------------------
+CANDIDATE PROFILE
+------------------------------------------------------------
+
+Name       : ${data.profile?.name || "Not detected"}
+Degree     : ${data.profile?.degree || "Not detected"}
+Email      : ${data.contact?.email || "Not detected"}
+Phone      : ${data.contact?.phone || "Not detected"}
+LinkedIn   : ${data.contact?.linkedin || "Not detected"}
+GitHub     : ${data.contact?.github || "Not detected"}
+
+------------------------------------------------------------
+JOB FIT SCORE
+------------------------------------------------------------
+
+Overall Job Fit Score: ${score}%
+
+${data.score_explanation || ""}
+
+------------------------------------------------------------
+AI SUMMARY
+------------------------------------------------------------
+
+${data.ai_summary || "No AI summary available."}
+
+AI Status:
+${data.ai_status || "Unknown"}
+
+------------------------------------------------------------
+RESUME SKILLS
+------------------------------------------------------------
+
+${makeArray(data.skills).join(", ")}
+
+------------------------------------------------------------
+JOB REQUIRED SKILLS
+------------------------------------------------------------
+
+${makeArray(data.job_skills).join(", ")}
+
+------------------------------------------------------------
+MATCHED SKILLS
+------------------------------------------------------------
+
+${makeArray(data.matched_skills)
+    .map(item => "✓ " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+MISSING SKILLS
+------------------------------------------------------------
+
+${makeArray(data.missing_skills)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+ATS KEYWORDS
+------------------------------------------------------------
+
+${makeArray(data.ats_keywords).join(", ")}
+
+------------------------------------------------------------
+STRENGTHS
+------------------------------------------------------------
+
+${makeArray(data.strengths)
+    .map(item => "✓ " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+RESUME IMPROVEMENT SUGGESTIONS
+------------------------------------------------------------
+
+${makeArray(data.resume_suggestions)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+RECOMMENDATIONS
+------------------------------------------------------------
+
+${makeArray(data.recommendations)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+RECOMMENDED JOB ROLES
+------------------------------------------------------------
+
+${makeArray(data.recommended_roles)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+CAREER ROADMAP
+------------------------------------------------------------
+
+${makeArray(data.roadmap)
+    .map((item, index) =>
+        `${index + 1}. ${item}`
+    )
+    .join("\n")}
+
+------------------------------------------------------------
+PROJECT RECOMMENDATIONS
+------------------------------------------------------------
+
+${makeArray(data.projects)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+INTERNSHIP RECOMMENDATIONS
+------------------------------------------------------------
+
+${makeArray(data.internships)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+CERTIFICATION RECOMMENDATIONS
+------------------------------------------------------------
+
+${makeArray(data.certifications)
+    .map(item => "• " + item)
+    .join("\n")}
+
+------------------------------------------------------------
+ANALYSIS PROCESS
+------------------------------------------------------------
+
+${makeArray(data.analysis_flow)
+    .map((item, index) =>
+        `${index + 1}. ${item}`
+    )
+    .join("\n")}
+
+============================================================
+                  END OF REPORT
+============================================================
+
+Generated by JobFit AI
+Smart Resume & Career Assistant
+`;
+
+
+    const blob =
+        new Blob(
+            [report],
+            {
+                type:
+                    "text/plain;charset=utf-8"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const a =
+        document.createElement("a");
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        "JobFit_AI_Professional_Report.txt";
+
+
+    document.body.appendChild(a);
+
+
+    a.click();
+
+
+    document.body.removeChild(a);
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+</script>
+
+</body>
+</html>
